@@ -53,11 +53,9 @@ export default function Hero() {
 
           <h1 className="font-display font-extrabold tracking-[-0.035em] text-ink text-[clamp(52px,9vw,112px)] leading-[0.92]">
             {[profile.first, profile.last].map((w, i) => (
-              <span key={w} className="-mb-[0.2em] block overflow-hidden pb-[0.2em] pr-[0.1em]">
-                <motion.span className="inline-block" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1 + i * 0.1, ease: EASE }}>
-                  {w}{i === 1 && <span className="text-accent">.</span>}
-                </motion.span>
-              </span>
+              <motion.span key={w} className="block pr-[0.1em]" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: EASE }}>
+                {w}{i === 1 && <span className="text-accent">.</span>}
+              </motion.span>
             ))}
           </h1>
 
@@ -65,18 +63,18 @@ export default function Hero() {
             className="mt-7 flex flex-wrap items-center gap-x-3 font-display text-[clamp(22px,3vw,32px)] font-medium tracking-tight text-muted"
           >
             I build
-            <motion.span layout transition={{ duration: 0.35, ease: EASE }} className="relative inline-flex overflow-hidden py-[0.08em]">
+            <span className="relative inline-flex py-[0.08em]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={rotating[word]}
-                  initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }}
+                  initial={{ y: 8, opacity: 0, filter: 'blur(4px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }} exit={{ y: -8, opacity: 0, filter: 'blur(4px)' }}
                   transition={{ duration: 0.3, ease: EASE }}
                   className="text-gradient whitespace-nowrap font-semibold"
                 >
                   {rotating[word]}
                 </motion.span>
               </AnimatePresence>
-            </motion.span>
+            </span>
             <span className="basis-full">that teams use every day.</span>
           </motion.p>
 
