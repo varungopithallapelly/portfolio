@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Bandage, Brain, Camera, CircleCheck, Clapperboard, Download, Flame, Monitor, Package, Puzzle, RefreshCw, Scissors, Settings, Target, TriangleAlert, Wrench, Zap } from 'lucide-react'
 
 const carouselImages = [
   { src: '/images/work/lora/01_hook_you_dont_own_it.jpg', alt: 'You don\'t own the AI version of you' },
@@ -23,44 +24,44 @@ const carouselImages = [
 const sections = [
   {
     num: '01',
-    icon: '🧩',
+    icon: Puzzle,
     title: 'Two Environments, Kept Apart',
     desc: 'Generating and training need different Python versions, so they get separate installs. Mixing them breaks both.',
     color: '#4CC9F0',
     items: [
-      { label: 'Generating — ComfyUI', detail: 'Python 3.13, torch 2.12.0+xpu, AnimateDiff-Evolved, Advanced-ControlNet, VideoHelperSuite, IPAdapter_plus', icon: '🖥️' },
-      { label: 'Training — sd-lora-trainer', detail: 'Python 3.12, XPU fork of eden\'s trainer patched for Intel Arc instead of CUDA', icon: '🧠' },
+      { label: 'Generating — ComfyUI', detail: 'Python 3.13, torch 2.12.0+xpu, AnimateDiff-Evolved, Advanced-ControlNet, VideoHelperSuite, IPAdapter_plus', icon: Monitor },
+      { label: 'Training — sd-lora-trainer', detail: 'Python 3.12, XPU fork of eden\'s trainer patched for Intel Arc instead of CUDA', icon: Brain },
     ]
   },
   {
     num: '02',
-    icon: '🔁',
+    icon: RefreshCw,
     title: 'The Pipeline',
     desc: 'Photos in, animated character out. The trained LoRA is the hinge: produced once by the trainer, then reused forever inside ComfyUI.',
     color: '#5BD99C',
     items: [
-      { label: 'Input', detail: '20–30 photos of one person. Vary angle, lighting, outfit and background.', icon: '📸' },
-      { label: 'Preprocess', detail: 'Florence auto-captions each image. CLIPSeg segments the face and crops around it.', icon: '✂️' },
-      { label: 'Train', detail: '600 steps on the Arc GPU. SD 1.5 at 512px, batch 2, rank 16. ~25 minutes.', icon: '⚡' },
-      { label: 'Artifacts', detail: 'LoRA (~13 MB) for likeness + Embedding (~5 KB) for trigger token.', icon: '📦' },
-      { label: 'Generate', detail: 'Stills for quick feedback, then video with AnimateDiff + OpenPose ControlNet.', icon: '🎬' },
+      { label: 'Input', detail: '20–30 photos of one person. Vary angle, lighting, outfit and background.', icon: Camera },
+      { label: 'Preprocess', detail: 'Florence auto-captions each image. CLIPSeg segments the face and crops around it.', icon: Scissors },
+      { label: 'Train', detail: '600 steps on the Arc GPU. SD 1.5 at 512px, batch 2, rank 16. ~25 minutes.', icon: Zap },
+      { label: 'Artifacts', detail: 'LoRA (~13 MB) for likeness + Embedding (~5 KB) for trigger token.', icon: Package },
+      { label: 'Generate', detail: 'Stills for quick feedback, then video with AnimateDiff + OpenPose ControlNet.', icon: Clapperboard },
     ]
   },
   {
     num: '03',
-    icon: '🛠️',
+    icon: Wrench,
     title: 'Setting Up the Trainer',
     desc: 'Install Git and Python 3.12 alongside 3.13. Clone the XPU fork. Build a separate venv. Install torch from the Intel wheel index.',
     color: '#4CC9F0',
     items: [
-      { label: 'torch 2.12.0+xpu', detail: 'Installed from the Intel wheel index, not PyPI', icon: '🔥' },
-      { label: 'Base model', detail: 'Juggernaut Reborn (SD 1.5), downloaded manually via curl.exe', icon: '📥' },
-      { label: 'Config', detail: 'Resolution 512, batch 2, max 600 steps, checkpoints at 200/400/600', icon: '⚙️' },
+      { label: 'torch 2.12.0+xpu', detail: 'Installed from the Intel wheel index, not PyPI', icon: Flame },
+      { label: 'Base model', detail: 'Juggernaut Reborn (SD 1.5), downloaded manually via curl.exe', icon: Download },
+      { label: 'Config', detail: 'Resolution 512, batch 2, max 600 steps, checkpoints at 200/400/600', icon: Settings },
     ]
   },
   {
     num: '04',
-    icon: '🩹',
+    icon: Bandage,
     title: 'The Fixes No Tutorial Mentions',
     desc: 'Every one of these is a Linux or CUDA assumption baked into tooling never tested on Windows with Intel Arc.',
     color: '#F4A62A',
@@ -76,13 +77,13 @@ const sections = [
   },
   {
     num: '05',
-    icon: '🎯',
+    icon: Target,
     title: 'What This Actually Gets You',
     desc: 'A capable free pipeline, not a local copy of a commercial video service.',
     color: '#5BD99C',
     items: [
-      { label: 'Works well', detail: 'Strong still images. Quick 25-min training. Medium shots animate well. Everything stays on your machine.', icon: '✅' },
-      { label: 'Know the limits', detail: 'Faces drift between frames. SD 1.5 anatomy is loose. SDXL/Flux need more VRAM. LoRA is architecture-locked.', icon: '⚠️' },
+      { label: 'Works well', detail: 'Strong still images. Quick 25-min training. Medium shots animate well. Everything stays on your machine.', icon: CircleCheck },
+      { label: 'Know the limits', detail: 'Faces drift between frames. SD 1.5 anatomy is loose. SDXL/Flux need more VRAM. LoRA is architecture-locked.', icon: TriangleAlert },
     ]
   },
 ]
@@ -120,6 +121,7 @@ export default function IntelArcLoraPage() {
   const [current, setCurrent] = useState(0)
   const [activeSection, setActiveSection] = useState<number>(0)
   const [paused, setPaused] = useState(false)
+  const ActiveIcon = sections[activeSection].icon
   const startX = useRef(0)
 
   const next = useCallback(() => setCurrent(c => c < carouselImages.length - 1 ? c + 1 : 0), [])
@@ -262,7 +264,7 @@ export default function IntelArcLoraPage() {
                     fontFamily: 'monospace', fontSize: '10px', color: 'var(--accent)',
                     background: 'rgba(0,0,0,0.6)', padding: '3px 10px', borderRadius: '100px',
                     backdropFilter: 'blur(8px)', letterSpacing: '0.06em',
-                  }}>⏸ PAUSED</motion.div>
+                  }}>PAUSED</motion.div>
               )}
             </div>
           </div>
@@ -320,7 +322,7 @@ export default function IntelArcLoraPage() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '14px' }}>{s.icon}</span>
+                    <span style={{ display: 'inline-flex', color: isActive ? s.color : 'var(--muted)' }}><s.icon size={14} /></span>
                     <span style={{
                       fontFamily: 'monospace', fontSize: '11px',
                       color: isActive ? s.color : 'var(--faint)',
@@ -352,7 +354,7 @@ export default function IntelArcLoraPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-                <span style={{ fontSize: '24px' }}>{sections[activeSection].icon}</span>
+                <span style={{ display: 'inline-flex', color: sections[activeSection].color }}><ActiveIcon size={22} /></span>
                 <h3 style={{ fontSize: '20px', fontWeight: 700, margin: 0 }}>{sections[activeSection].title}</h3>
               </div>
               <p style={{ color: 'var(--muted)', fontSize: '14px', lineHeight: 1.7, marginBottom: '28px', maxWidth: '55ch' }}>
@@ -394,7 +396,7 @@ export default function IntelArcLoraPage() {
                       fontFamily: sections[activeSection].num === '04' ? 'monospace' : 'inherit',
                       fontWeight: sections[activeSection].num === '04' ? 700 : 400,
                       color: sections[activeSection].color,
-                    }}>{item.icon}</span>
+                    }}>{typeof item.icon === 'string' ? item.icon : <item.icon size={15} />}</span>
                     <div>
                       <h4 style={{
                         fontSize: '14px', fontWeight: 600, margin: '0 0 4px',

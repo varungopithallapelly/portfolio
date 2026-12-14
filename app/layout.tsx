@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import ThemeProvider from '@/components/ThemeProvider'
+import VapiProvider from '@/components/VapiProvider'
 import Background from '@/components/Background'
 import CommandPalette from '@/components/CommandPalette'
 import RecruiterPanel from '@/components/RecruiterPanel'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' })
+const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
 
@@ -15,48 +17,46 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Varun Thallapelly',
   url: 'https://varunthallapelly.com',
-  jobTitle: 'Data Analyst & AI Solutions Developer',
+  jobTitle: 'Data & AI Engineer',
+  description: 'Builds data pipelines, automations and AI voice agents. Finalist at the Surrey Care Awards 2026 and Stars of Social Care 2026.',
   image: 'https://varunthallapelly.com/images/varun_profile.avif',
   address: { '@type': 'PostalAddress', addressLocality: 'Guildford', addressCountry: 'GB' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'University of Surrey' },
     { '@type': 'CollegeOrUniversity', name: 'Kakatiya Institute of Technology & Science' },
   ],
-  knowsAbout: ['Data Analytics', 'Business Intelligence', 'Power BI', 'Python', 'Agentic AI', 'NLP', 'Workflow Automation', 'React', 'Next.js'],
+  award: [
+    'Finalist, Surrey Care Awards 2026 (Digital & Technology Innovation)',
+    'Finalist, Stars of Social Care Awards 2026 (The Awesome Administrator Award)',
+  ],
+  knowsAbout: ['Data Engineering', 'Python', 'Power BI', 'Workflow Automation', 'AI Voice Agents', 'LLM Integration', 'Financial Modelling', 'React', 'Next.js'],
   sameAs: ['https://github.com/varungopithallapelly', 'https://www.linkedin.com/in/varun-gopi-thallapelly/'],
 }
+
+const title = 'Varun Thallapelly | Data & AI Engineer, Guildford UK'
+const description = 'I build data pipelines, automations and AI agents that teams use every day. Payroll cut from a week to a day, invoicing from two weeks to one, and an AI that answers in my own voice.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://varunthallapelly.com'),
   alternates: { canonical: '/' },
-  title: 'Varun Thallapelly — Data Analyst & AI Solutions Developer',
-  description: 'Data Analyst and AI Solutions Developer based in Guildford, UK. Building AI systems, automation tools, and data solutions that actually ship.',
-  keywords: ['Data Analyst', 'AI Developer', 'Agentic AI', 'Business Analytics', 'Python', 'React', 'Power BI'],
+  title,
+  description,
+  keywords: ['Data Engineer', 'AI Engineer', 'Automation', 'Python', 'Power BI', 'Voice AI', 'Guildford', 'Surrey'],
   authors: [{ name: 'Varun Thallapelly' }],
-  openGraph: {
-    title: 'Varun Thallapelly — Data Analyst & AI Solutions Developer',
-    description: 'Building AI systems and data solutions that actually ship.',
-    url: 'https://varunthallapelly.com',
-    siteName: 'Varun Thallapelly',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Varun Thallapelly — Data Analyst & AI Solutions Developer',
-    description: 'Building AI systems and data solutions that actually ship.',
-  },
+  openGraph: { title, description, url: 'https://varunthallapelly.com', siteName: 'Varun Thallapelly', type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F4F0E8' },
-    { media: '(prefers-color-scheme: dark)', color: '#100F0C' },
+    { media: '(prefers-color-scheme: light)', color: '#F3EFE7' },
+    { media: '(prefers-color-scheme: dark)', color: '#121110' },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable} ${geist.variable} ${geistMono.variable}`}>
       <head>
         {/* Google Tag Manager */}
         <script dangerouslySetInnerHTML={{
@@ -73,15 +73,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }} />
       </head>
       <body>
-        {/* Google Tag Manager (noscript) */}
         <noscript dangerouslySetInnerHTML={{
           __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND4Z9NR5" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
         }} />
         <ThemeProvider>
-          <Background />
-          <div className="relative z-10">{children}</div>
-          <CommandPalette />
-          <RecruiterPanel />
+          <VapiProvider>
+            <Background />
+            <div className="relative z-10">{children}</div>
+            <CommandPalette />
+            <RecruiterPanel />
+          </VapiProvider>
         </ThemeProvider>
       </body>
     </html>

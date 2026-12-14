@@ -42,3 +42,8 @@ next-env.d.ts
 
 # local secrets
 env.download
+
+# private working notes (local only)
+BRIEF.md
+HANDOVER.md
+FIRST_PROMPT_FOR_CLAUDE_CODE.txt

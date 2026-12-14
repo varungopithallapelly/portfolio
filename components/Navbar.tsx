@@ -8,6 +8,7 @@ import { useTheme } from './ThemeProvider'
 import { openPalette } from './CommandPalette'
 import { openRecruiter } from './RecruiterPanel'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './icons'
+import Monogram from './Monogram'
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
@@ -68,15 +69,15 @@ export default function Navbar() {
         className="fixed inset-x-0 top-3 z-50 flex justify-center px-4 sm:top-5"
       >
         <nav
-          className={`flex w-full max-w-[980px] items-center gap-2 rounded-full border px-2 py-1.5 transition-all duration-300 ${
+          className={`flex w-full max-w-[1040px] items-center gap-2 rounded-full border px-2 py-1.5 transition-all duration-300 ${
             scrolled
               ? 'border-line bg-[color-mix(in_oklab,var(--surface)_82%,transparent)] shadow-[var(--shadow-md)] backdrop-blur-xl'
               : 'border-transparent bg-transparent'
           }`}
         >
           <button onClick={() => go('hero')} className="group flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3" aria-label="Back to top">
-            <span className="grid size-9 place-items-center rounded-full bg-ink font-display text-[15px] font-bold text-bg transition-transform group-hover:rotate-[-8deg]">
-              VT
+            <span className="grid size-9 place-items-center rounded-[11px] bg-ink text-bg transition-transform ">
+              <Monogram size={22} />
             </span>
             <span className="hidden font-display text-[15px] font-semibold tracking-tight text-ink lg:inline">Varun Thallapelly</span>
           </button>
@@ -86,7 +87,7 @@ export default function Navbar() {
               <li key={n.id}>
                 <button
                   onClick={() => go(n.id)}
-                  className={`relative isolate rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors ${active === n.id ? 'text-ink' : 'text-muted hover:text-ink'}`}
+                  className={`relative isolate rounded-full px-3 py-2 text-[13.5px] font-medium transition-colors ${active === n.id ? 'text-ink' : 'text-muted hover:text-ink'}`}
                 >
                   {active === n.id && (
                     <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full border border-line bg-surface shadow-[var(--shadow-sm)]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
@@ -132,7 +133,7 @@ export default function Navbar() {
                 key={n.id}
                 initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}
                 onClick={() => go(n.id)}
-                className={`flex w-full items-center justify-between rounded-2xl px-4 py-3.5 text-left font-display text-[22px] font-semibold ${active === n.id ? 'bg-surface-2 text-ink' : 'text-muted'}`}
+                className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left font-display text-[21px] font-semibold ${active === n.id ? 'bg-surface-2 text-ink' : 'text-muted'}`}
               >
                 {n.label}
                 <span className="font-mono text-xs text-subtle">0{i + 1}</span>
@@ -142,8 +143,8 @@ export default function Navbar() {
               {[{ h: socials.github, i: <GithubIcon />, l: 'GitHub' }, { h: socials.linkedin, i: <LinkedinIcon />, l: 'LinkedIn' }, { h: socials.instagram, i: <InstagramIcon />, l: 'Instagram' }].map(s => (
                 <a key={s.l} href={s.h} target="_blank" rel="noopener noreferrer" aria-label={s.l} className="grid size-11 place-items-center rounded-full border border-line text-muted">{s.i}</a>
               ))}
-              <button onClick={() => { setOpen(false); openPalette() }} className="ml-auto flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted">
-                <Command size={14} /> Search
+              <button onClick={() => { setOpen(false); openRecruiter('summary') }} className="ml-auto flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-bg">
+                <Briefcase size={14} /> Hiring?
               </button>
             </div>
           </motion.div>

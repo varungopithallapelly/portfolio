@@ -1,11 +1,13 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
-import Impact from '@/components/Impact'
+import Achievements from '@/components/Achievements'
+import TalkToAI from '@/components/TalkToAI'
 import Experience from '@/components/Experience'
 import Projects from '@/components/Projects'
 import GitHubWidget from '@/components/GitHubWidget'
 import Skills from '@/components/Skills'
+import Beyond from '@/components/Beyond'
 import Contact, { Footer } from '@/components/Contact'
 import VapiWidget from '@/components/VapiWidget'
 
@@ -16,11 +18,13 @@ export default function Home() {
       <main className="relative z-10">
         <Hero />
         <About />
-        <Impact />
+        <Achievements />
+        <TalkToAI />
         <Experience />
         <Projects />
         <GitHubWidget />
         <Skills />
+        <Beyond />
         <Contact />
       </main>
       <Footer />

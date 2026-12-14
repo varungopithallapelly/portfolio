@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, Mail, Phone, Send } from 'lucide-react'
 import { profile, socials } from '@/lib/data'
-import { Magnetic, Reveal } from './ui'
+import { Em, Magnetic, Reveal } from './ui'
 import { GithubIcon, InstagramIcon, LinkedinIcon } from './icons'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -56,13 +56,13 @@ export default function Contact() {
               <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-violet opacity-30 blur-3xl" />
               <div className="relative">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="font-mono text-xs opacity-60">07</span>
+                  <span className="font-mono text-xs opacity-60">09</span>
                   <span className="h-px w-10 bg-current opacity-30" />
                   <span className="font-mono text-xs uppercase tracking-[0.14em] opacity-80">Contact</span>
                 </div>
                 <Reveal>
                   <h2 className="font-display text-[clamp(40px,6vw,72px)] font-extrabold leading-[0.95] tracking-[-0.03em]">
-                    Let&apos;s build<br />something<br /><span className="italic font-medium text-accent">useful.</span>
+                    Let&apos;s build<br />something<br /><Em accent>useful.</Em>
                   </h2>
                 </Reveal>
                 <p className="mt-6 max-w-[38ch] text-[16px] leading-relaxed opacity-75">

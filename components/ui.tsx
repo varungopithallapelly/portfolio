@@ -1,87 +1,82 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type MouseEvent } from 'react'
-import { animate, motion, useInView, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 
-/* Fade/slide in when scrolled into view */
-export function Reveal({ children, delay = 0, y = 24, className, style }: {
-  children: ReactNode; delay?: number; y?: number; className?: string; style?: CSSProperties
+export const EASE = [0.22, 1, 0.36, 1] as const
+
+/* Fade/slide in when scrolled into view. Slow and small, so it reads as settling, not bouncing. */
+export function Reveal({ children, delay = 0, y = 18, className, style, as = 'div' }: {
+  children: ReactNode; delay?: number; y?: number; className?: string; style?: CSSProperties; as?: 'div' | 'section' | 'li'
 }) {
+  const Tag = motion[as]
   return (
-    <motion.div
+    <Tag
       className={className}
       style={style}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </Tag>
   )
 }
 
+/* Italic serif emphasis inside display headings */
+export function Em({ children, accent = true }: { children: ReactNode; accent?: boolean }) {
+  return <em className={`font-serif font-normal italic ${accent ? 'text-accent' : ''}`} style={{ fontSize: '1.08em', letterSpacing: '-0.01em' }}>{children}</em>
+}
+
 /* Section header: numbered eyebrow + display title + optional intro */
-export function SectionHeading({ index, eyebrow, title, intro, align = 'left' }: {
-  index: string; eyebrow: string; title: ReactNode; intro?: ReactNode; align?: 'left' | 'center'
+export function SectionHeading({ index, eyebrow, title, intro, align = 'left', size = 'md' }: {
+  index: string; eyebrow: string; title: ReactNode; intro?: ReactNode; align?: 'left' | 'center'; size?: 'md' | 'lg'
 }) {
   return (
-    <Reveal className={align === 'center' ? 'mx-auto text-center' : ''} style={{ maxWidth: align === 'center' ? 720 : undefined }}>
-      <div className={`flex items-center gap-3 mb-5 ${align === 'center' ? 'justify-center' : ''}`}>
-        <span className="font-mono text-xs text-subtle">{index}</span>
-        <span className="h-px w-10 bg-line-strong" />
+    <Reveal className={align === 'center' ? 'mx-auto text-center' : ''} style={{ maxWidth: align === 'center' ? 760 : undefined }}>
+      <div className={`mb-6 flex items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
+        <span className="font-mono text-[11.5px] text-subtle">{index}</span>
+        <span className="h-px w-8 bg-line-strong" />
         <span className="eyebrow">{eyebrow}</span>
       </div>
-      <h2 className="font-display font-bold tracking-tight text-ink text-[clamp(34px,5.2vw,60px)] leading-[1.02]">
+      <h2 className={`font-display font-bold tracking-[-0.03em] text-ink leading-[1.02] ${size === 'lg' ? 'text-[clamp(38px,6vw,76px)]' : 'text-[clamp(32px,4.8vw,58px)]'}`}>
         {title}
       </h2>
-      {intro && <p className={`mt-5 max-w-[58ch] text-[17px] leading-relaxed text-muted ${align === 'center' ? 'mx-auto' : ''}`}>{intro}</p>}
+      {intro && <p className={`mt-6 max-w-[60ch] text-[17px] leading-[1.75] text-muted ${align === 'center' ? 'mx-auto' : ''}`}>{intro}</p>}
     </Reveal>
   )
 }
 
-/* Card with a cursor-following spotlight and optional 3D tilt */
-export function SpotlightCard({ children, className = '', style, tilt = false, spot }: {
-  children: ReactNode; className?: string; style?: CSSProperties; tilt?: boolean; spot?: string
+/* Card with a soft cursor spotlight. No tilt. */
+export function SpotlightCard({ children, className = '', style, spot, hover = true }: {
+  children: ReactNode; className?: string; style?: CSSProperties; spot?: string; hover?: boolean; tilt?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const rx = useSpring(0, { stiffness: 200, damping: 20 })
-  const ry = useSpring(0, { stiffness: 200, damping: 20 })
-
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
     const el = ref.current
     if (!el) return
     const r = el.getBoundingClientRect()
-    const x = e.clientX - r.left
-    const y = e.clientY - r.top
-    el.style.setProperty('--x', `${x}px`)
-    el.style.setProperty('--y', `${y}px`)
-    if (tilt && !reduce) {
-      ry.set(((x / r.width) - 0.5) * 8)
-      rx.set(-((y / r.height) - 0.5) * 8)
-    }
+    el.style.setProperty('--x', `${e.clientX - r.left}px`)
+    el.style.setProperty('--y', `${e.clientY - r.top}px`)
   }
-  const onLeave = () => { rx.set(0); ry.set(0) }
-
   return (
-    <motion.div
+    <div
       ref={ref}
       onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className={`card spotlight ${className}`}
-      style={{ ...style, rotateX: rx, rotateY: ry, transformPerspective: 900, ...(spot ? { ['--spot' as string]: spot } : {}) }}
+      className={`card spotlight ${hover ? 'card-hover' : ''} ${className}`}
+      style={{ ...style, ...(spot ? { ['--spot' as string]: spot } : {}) }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
-/* Element that drifts toward the cursor when hovered */
-export function Magnetic({ children, strength = 0.3, className }: { children: ReactNode; strength?: number; className?: string }) {
+/* Element that drifts slightly toward the cursor when hovered */
+export function Magnetic({ children, strength = 0.18, className }: { children: ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const x = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 })
-  const y = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 })
+  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 20 })
+  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 20 })
   const reduce = useReducedMotion()
 
   return (
@@ -103,18 +98,29 @@ export function Magnetic({ children, strength = 0.3, className }: { children: Re
 }
 
 /* Number that counts up once visible */
-export function CountUp({ to, suffix = '', duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
+export function CountUp({ to, suffix = '', duration = 1.4 }: { to: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true })
   const [val, setVal] = useState(0)
 
   useEffect(() => {
     if (!inView) return
-    const controls = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: v => setVal(Math.round(v)) })
+    const controls = animate(0, to, { duration, ease: EASE, onUpdate: v => setVal(Math.round(v)) })
     return () => controls.stop()
   }, [inView, to, duration])
 
-  return <span ref={ref}>{val}{suffix}</span>
+  return <span ref={ref} className="num">{val}{suffix}</span>
+}
+
+/* A figure with a label. Numbers use the sans face with tabular figures. */
+export function Stat({ value, label, size = 'md', className = '' }: { value: ReactNode; label: ReactNode; size?: 'sm' | 'md' | 'lg'; className?: string }) {
+  const sz = size === 'lg' ? 'text-[clamp(34px,4.4vw,52px)]' : size === 'sm' ? 'text-[22px]' : 'text-[clamp(26px,3vw,36px)]'
+  return (
+    <div className={className}>
+      <p className={`num leading-none text-ink ${sz}`}>{value}</p>
+      <p className="mt-2.5 text-[13.5px] leading-snug text-muted">{label}</p>
+    </div>
+  )
 }
 
 /* Small helper for tinted chips: sets --c */

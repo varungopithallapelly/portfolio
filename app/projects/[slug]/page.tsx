@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { projects } from '@/lib/data'
 import ProjectView from './ProjectView'
 
-const caseStudies = projects.filter(p => p.overview)
+const caseStudies = projects.filter(p => p.summary)
 
 export function generateStaticParams() {
   return caseStudies.map(p => ({ slug: p.slug }))
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${p.title} | Varun Thallapelly`
   return {
     title,
-    description: `${p.tagline}. ${p.overview}`,
+    description: `${p.tagline} ${p.summary}`,
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { title, description: p.tagline, url: `/projects/${p.slug}`, type: 'article' },
     twitter: { card: 'summary_large_image', title, description: p.tagline },

@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Briefcase, Copy, CornerDownLeft, Download, FileText, Hash, Moon, Search, Sun } from 'lucide-react'
-import { navLinks, profile, projects, socials } from '@/lib/data'
+import { ArrowRight, AudioLines, Briefcase, Copy, CornerDownLeft, Download, FileText, Hash, Moon, Search, Sun } from 'lucide-react'
+import { hue, navLinks, profile, projects, socials } from '@/lib/data'
 import { useTheme } from './ThemeProvider'
 import { GithubIcon, LinkedinIcon } from './icons'
 import { openRecruiter } from './RecruiterPanel'
+import ProjectIcon from './ProjectIcon'
 
 type Item = { id: string; group: string; label: string; hint?: string; icon: ReactNode; run: () => void; keywords?: string }
 
@@ -51,8 +52,9 @@ export default function CommandPalette() {
   }
 
   const items: Item[] = useMemo(() => [
+    { id: 'ai', group: 'Ask my AI', label: 'Talk to my AI (answers in my voice)', keywords: 'voice call interview assistant vapi', icon: <AudioLines size={16} />, run: () => go('ai') },
     ...navLinks.map(n => ({ id: `nav-${n.id}`, group: 'Jump to', label: n.label, icon: <Hash size={16} />, run: () => go(n.id) })),
-    ...projects.map(p => ({ id: `p-${p.slug}`, group: 'Projects', label: p.title, hint: p.year, keywords: p.tech.join(' ') + ' ' + p.category.join(' '), icon: <span className="text-base leading-none">{p.emoji}</span>, run: () => { setOpen(false); router.push(p.href) } })),
+    ...projects.map(p => ({ id: `p-${p.slug}`, group: 'Projects', label: p.title, hint: p.year, keywords: p.tech.join(' ') + ' ' + p.category.join(' '), icon: <span style={{ color: hue(p.hue) }}><ProjectIcon name={p.icon} size={16} /></span>, run: () => { setOpen(false); router.push(p.href) } })),
     { id: 'r-sum', group: 'For recruiters', label: '30-second summary', keywords: 'hire hiring recruiter tldr', icon: <Briefcase size={16} />, run: () => { setOpen(false); openRecruiter('summary') } },
     { id: 'r-cv', group: 'For recruiters', label: 'Preview CV', keywords: 'resume cv pdf', icon: <FileText size={16} />, run: () => { setOpen(false); openRecruiter('cv') } },
     { id: 'a-theme', group: 'Actions', label: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', icon: theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />, run: () => toggleTheme() },
@@ -60,7 +62,6 @@ export default function CommandPalette() {
     { id: 'a-cv', group: 'Actions', label: 'Download CV', icon: <Download size={16} />, run: () => { setOpen(false); window.open(profile.cv, '_blank') } },
     { id: 'l-gh', group: 'Links', label: 'GitHub', icon: <GithubIcon size={16} />, run: () => window.open(socials.github, '_blank') },
     { id: 'l-li', group: 'Links', label: 'LinkedIn', icon: <LinkedinIcon size={16} />, run: () => window.open(socials.linkedin, '_blank') },
-    { id: 'l-lora', group: 'Links', label: 'Read the Intel Arc LoRA build log', icon: <FileText size={16} />, run: () => { setOpen(false); router.push('/work/intel-arc-lora') } },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [theme])
 

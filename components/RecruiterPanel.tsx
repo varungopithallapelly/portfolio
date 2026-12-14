@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, Download, FileText, GraduationCap, Mail, Sparkles, Target, Trophy, X, Zap } from 'lucide-react'
+import { ArrowUpRight, AudioLines, Award, Banknote, Check, Copy, Download, FileSpreadsheet, FileText, GraduationCap, Mail, ShieldCheck, Target, TrendingDown, Trophy, X } from 'lucide-react'
 import { education, profile, socials } from '@/lib/data'
 import { LinkedinIcon } from './icons'
 
@@ -10,14 +10,16 @@ export const openRecruiter = (tab: 'summary' | 'cv' = 'summary') =>
   window.dispatchEvent(new CustomEvent('open-recruiter', { detail: tab }))
 
 const wins = [
-  { icon: <Zap size={16} />, text: 'Built a multi-tenant agentic AI voice system serving 3 franchise clients, 24/7, in 72 languages.' },
-  { icon: <Trophy size={16} />, text: 'Custom payroll software (Python, MongoDB, React) that cut a 1-week process to 1 day.' },
-  { icon: <Trophy size={16} />, text: 'Automated invoicing from live care data, cutting a 2-week cycle to 1 day.' },
-  { icon: <Sparkles size={16} />, text: 'Power BI + KPI frameworks across HR, Finance & Ops; supported ISO 9001 and CQC audits (both entities rated Good).' },
+  { icon: <Banknote size={16} />, text: 'Built SD Care’s payroll engine. A one-week manual process is now computed in under 10 seconds and finished in a day.' },
+  { icon: <FileSpreadsheet size={16} />, text: 'Built the invoicing system for council, NHS and private clients. Two weeks of work, now one day.' },
+  { icon: <TrendingDown size={16} />, text: 'Built the cashflow model the CEO used to renegotiate loans: repayments down from £25,200 to £15,000 a month.' },
+  { icon: <AudioLines size={16} />, text: 'Built a voice agent serving 3 optical galleries in 72 languages, and an assistant that answers in my own cloned voice.' },
+  { icon: <Award size={16} />, text: 'Finalist at the Surrey Care Awards 2026 (Digital & Technology Innovation) and Stars of Social Care 2026.' },
+  { icon: <ShieldCheck size={16} />, text: 'Power BI and KPI frameworks across HR, finance and ops; supported ISO 9001 and CQC audits (both entities rated Good).' },
 ]
 
-const targetRoles = ['Data Analyst', 'AI Solutions Developer', 'BI / Analytics Engineer', 'Automation Engineer']
-const coreStack = ['Python', 'SQL / PostgreSQL', 'Power BI', 'React / Next.js', 'MongoDB', 'Agentic AI & NLP', 'Excel (Advanced)', 'R']
+const targetRoles = ['Data Engineer', 'AI / Automation Engineer', 'Data Scientist', 'Analytics Engineer']
+const coreStack = ['Python & pandas', 'SQL / PostgreSQL', 'Power BI', 'React / Next.js', 'MongoDB', 'Streamlit & Docker', 'Vapi & LLMs', 'Microsoft Graph']
 
 export default function RecruiterPanel() {
   const [open, setOpen] = useState(false)
@@ -68,13 +70,13 @@ export default function RecruiterPanel() {
             {tab === 'summary' ? (
               <div className="flex-1 overflow-y-auto px-6 py-7">
                 <p className="inline-flex items-center gap-2 rounded-full bg-[color-mix(in_oklab,var(--green)_12%,transparent)] px-3 py-1 text-[12px] font-semibold text-green">
-                  <span className="size-1.5 rounded-full bg-green pulse-dot" /> Available for new roles
+                  <span className="size-1.5 rounded-full bg-green pulse-dot" /> Open to permanent roles
                 </p>
                 <h2 className="mt-4 font-display text-[34px] font-extrabold leading-[1.02] tracking-tight text-ink">{profile.name}</h2>
-                <p className="mt-2 text-[16px] text-muted">Data Analyst &amp; AI Solutions Developer · {profile.location}</p>
+                <p className="mt-2 text-[16px] text-muted">{profile.headline} · {profile.location}</p>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                  3+ years turning messy business data into automated systems, from BI dashboards to production AI agents.
-                  MSc Business Analytics (Surrey). Works directly with C-level and finance stakeholders.
+                  3+ years building the systems a business runs on: payroll, invoicing, cashflow models, BI dashboards and AI voice agents.
+                  MSc Business Analytics (Surrey). Works directly with the CEO and finance.
                 </p>
 
                 <h3 className="mb-3 mt-8 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle"><Trophy size={13} /> Top wins</h3>
@@ -104,6 +106,10 @@ export default function RecruiterPanel() {
                     </div>
                   ))}
                 </div>
+
+                <p className="mt-8 rounded-2xl border border-dashed border-line-strong p-4 text-[14px] leading-relaxed text-muted">
+                  Short on time? <button onClick={() => { setOpen(false); document.getElementById('ai')?.scrollIntoView({ behavior: 'smooth' }) }} className="font-semibold text-ink underline-draw">Ask my AI</button> the questions you&apos;d ask me. It answers in my voice, from this CV.
+                </p>
               </div>
             ) : (
               <div className="flex flex-1 flex-col overflow-hidden p-4">

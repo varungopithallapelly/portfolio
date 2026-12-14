@@ -5,7 +5,10 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, MousePointerClick } from 'lucide-react'
 import { hue, projects, skillGroups } from '@/lib/data'
-import { SectionHeading } from './ui'
+import { Em, SectionHeading } from './ui'
+import ProjectIcon from './ProjectIcon'
+
+const words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight']
 
 export default function Skills() {
   const [groupIdx, setGroupIdx] = useState(0)
@@ -26,10 +29,10 @@ export default function Skills() {
     <section id="skills" className="relative border-y border-line bg-[color-mix(in_oklab,var(--bg-2)_70%,transparent)] py-[clamp(90px,12vw,150px)]">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <SectionHeading
-          index="06"
+          index="07"
           eyebrow="Skills"
-          title={<>The <span className="italic font-medium text-accent">toolkit</span>.</>}
-          intro={<>{total} tools and disciplines across six areas. Pick an area, then click a skill to see where I&apos;ve used it.</>}
+          title={<>The <Em>toolkit</Em>.</>}
+          intro={<>{total} tools and disciplines across {words[skillGroups.length - 1] ?? skillGroups.length} areas. Pick an area, then click a skill to see where I&apos;ve used it.</>}
         />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-[300px_1fr]">
@@ -98,8 +101,8 @@ export default function Skills() {
                         <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">{skill} · used in {usedIn.length} project{usedIn.length > 1 ? 's' : ''}</p>
                         <div className="flex flex-wrap gap-2">
                           {usedIn.map(p => (
-                            <Link key={p.slug} href={p.href} className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2 pr-3.5 text-[14px] font-medium text-ink transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
-                              <span className="text-[16px]">{p.emoji}</span>{p.title}
+                            <Link key={p.slug} href={p.href} className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2.5 pr-3.5 text-[14px] font-medium text-ink transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
+                              <span style={{ color: hue(p.hue) }}><ProjectIcon name={p.icon} size={15} /></span>{p.title}
                               <ArrowUpRight size={14} className="text-subtle transition-transform group-hover:rotate-45" />
                             </Link>
                           ))}

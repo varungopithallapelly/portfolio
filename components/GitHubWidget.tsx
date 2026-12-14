@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, GitFork, Star } from 'lucide-react'
-import { profile, socials } from '@/lib/data'
-import { SectionHeading, SpotlightCard } from './ui'
+import { githubRepos, profile, socials } from '@/lib/data'
+import { Em, SectionHeading, SpotlightCard } from './ui'
 import { GithubIcon } from './icons'
 
 interface Repo {
@@ -17,6 +17,7 @@ interface Repo {
   language: string | null
   topics: string[]
   updated_at: string
+  fork: boolean
 }
 
 const langColors: Record<string, string> = {
@@ -29,10 +30,13 @@ export default function GitHubWidget() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch(`https://api.github.com/users/${profile.github}/repos?sort=updated&per_page=12`)
+    fetch(`https://api.github.com/users/${profile.github}/repos?per_page=100`)
       .then(r => r.json())
-      .then(data => {
-        if (Array.isArray(data)) setRepos(data.filter((r: Repo) => !r.name.includes(profile.github)).slice(0, 6))
+      .then((data: unknown) => {
+        if (!Array.isArray(data)) return
+        const byName = new Map((data as Repo[]).map(r => [r.name.toLowerCase(), r]))
+        const picked = githubRepos.map(n => byName.get(n.toLowerCase())).filter((r): r is Repo => !!r && !r.fork)
+        setRepos(picked)
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -42,7 +46,7 @@ export default function GitHubWidget() {
     <section id="github" className="relative py-[clamp(90px,12vw,150px)]">
       <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading index="05" eyebrow="Open source" title={<>Fresh from <span className="italic font-medium text-accent">GitHub</span>.</>} />
+          <SectionHeading index="06" eyebrow="Open source" title={<>On <Em>GitHub</Em>.</>} intro="A few repos worth opening: the voice bridge, this site, and analytics work from my MSc." />
           <a href={socials.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost group">
             <GithubIcon size={17} /> @{profile.github}
             <ArrowUpRight size={16} className="transition-transform group-hover:rotate-45" />
@@ -51,12 +55,12 @@ export default function GitHubWidget() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {loading
-            ? [...Array(6)].map((_, i) => <div key={i} className="skeleton h-[170px] rounded-[22px] border border-line" />)
+            ? githubRepos.map(n => <div key={n} className="skeleton h-[170px] rounded-[22px] border border-line" />)
             : repos.length === 0
               ? (
                 <div className="card col-span-full p-10 text-center text-muted">
                   Couldn&apos;t load repositories right now.{' '}
-                  <a href={socials.github} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline-draw">View on GitHub →</a>
+                  <a href={socials.github} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline-draw">View on GitHub</a>
                 </div>
               )
               : repos.map((repo, i) => (
@@ -72,7 +76,7 @@ export default function GitHubWidget() {
                       <span className="flex-1 truncate font-mono text-[14px] font-semibold text-ink">{repo.name}</span>
                       <ArrowUpRight size={16} className="text-subtle transition-transform group-hover:rotate-45 group-hover:text-ink" />
                     </div>
-                    <p className="line-clamp-2 flex-1 text-[14.5px] leading-relaxed text-muted">{repo.description || 'No description provided.'}</p>
+                    <p className="line-clamp-2 flex-1 text-[14.5px] leading-relaxed text-muted">{repo.description || 'No description yet.'}</p>
                     {repo.topics?.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {repo.topics.slice(0, 3).map(t => <span key={t} className="chip !py-1 !text-[11px]">{t}</span>)}
