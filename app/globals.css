@@ -261,6 +261,13 @@ body {
 }
 .underline-draw:hover { background-size: 100% 1.5px; }
 
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--pink) 45%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Long-form text on case studies */
 .prose-case p { font-size: 17px; line-height: 1.8; color: var(--muted); }
 .prose-case p + p { margin-top: 1em; }

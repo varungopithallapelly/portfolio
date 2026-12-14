@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, AudioLines, Download, PhoneOff } from 'lucide-react'
 import { marqueeTech, profile } from '@/lib/data'
-import { EASE, Em, Magnetic } from './ui'
+import { EASE, Magnetic } from './ui'
 import { useVapi, VoiceBars } from './VapiProvider'
 
 const rotating = ['data pipelines', 'AI agents', 'automations', 'dashboards']
@@ -38,19 +38,22 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative flex min-h-[min(100svh,960px)] flex-col justify-center overflow-x-clip pt-28 pb-8">
-      <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
         {/* Copy */}
         <div className="order-2 lg:order-1">
-          <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
-            className="mb-8 flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.16em] text-muted"
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
+            className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1.5 pl-2 pr-4 text-[13px] text-muted shadow-[var(--shadow-sm)]"
           >
-            <span className="size-2 rounded-full bg-green pulse-dot" />
-            {profile.label} · Guildford, UK
-          </motion.p>
+            <span className="relative grid size-5 place-items-center">
+              <span className="pulse-dot absolute size-2.5 rounded-full bg-green" />
+              <span className="absolute size-5 rounded-full bg-[color-mix(in_oklab,var(--green)_20%,transparent)]" />
+            </span>
+            Available for new roles &amp; freelance
+          </motion.div>
 
-          <h1 className="font-display font-extrabold tracking-[-0.04em] text-ink text-[clamp(56px,9.5vw,124px)] leading-[0.9]">
+          <h1 className="font-display font-extrabold tracking-[-0.035em] text-ink text-[clamp(52px,9vw,112px)] leading-[0.92]">
             {[profile.first, profile.last].map((w, i) => (
-              <span key={w} className="block overflow-hidden pb-[0.06em]">
+              <span key={w} className="-mb-[0.2em] block overflow-hidden pb-[0.2em] pr-[0.1em]">
                 <motion.span className="inline-block" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.1 + i * 0.1, ease: EASE }}>
                   {w}{i === 1 && <span className="text-accent">.</span>}
                 </motion.span>
@@ -59,22 +62,22 @@ export default function Hero() {
           </h1>
 
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }}
-            className="mt-8 font-display text-[clamp(24px,3.2vw,36px)] font-semibold tracking-[-0.02em] leading-[1.15] text-ink"
+            className="mt-7 flex flex-wrap items-center gap-x-3 font-display text-[clamp(22px,3vw,32px)] font-medium tracking-tight text-muted"
           >
-            I build{' '}
-            <span className="relative inline-grid overflow-hidden align-bottom">
+            I build
+            <motion.span layout transition={{ duration: 0.35, ease: EASE }} className="relative inline-flex overflow-hidden py-[0.08em]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={rotating[word]}
                   initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                  className="col-start-1 row-start-1 whitespace-nowrap"
+                  transition={{ duration: 0.3, ease: EASE }}
+                  className="text-gradient whitespace-nowrap font-semibold"
                 >
-                  <Em>{rotating[word]}</Em>
+                  {rotating[word]}
                 </motion.span>
               </AnimatePresence>
-            </span>
-            <br className="hidden sm:block" /> that teams use every day.
+            </motion.span>
+            <span className="basis-full">that teams use every day.</span>
           </motion.p>
 
           <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6, ease: EASE }}
@@ -107,7 +110,7 @@ export default function Hero() {
         <motion.div
           ref={stageRef}
           initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-          className="relative order-1 mx-auto w-[min(68vw,400px)] lg:order-2 lg:w-full lg:max-w-[420px]"
+          className="relative order-1 mx-auto w-[min(58vw,320px)] lg:order-2 lg:w-full lg:max-w-[340px]"
           onMouseMove={e => {
             const r = stageRef.current?.getBoundingClientRect()
             if (!r) return
@@ -120,7 +123,7 @@ export default function Hero() {
           <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d' }} className="relative aspect-[4/5]">
             <div className="absolute -inset-3 rotate-[-4deg] rounded-[40px] border-2 border-dashed border-line-strong" />
             <div className="absolute inset-0 overflow-hidden rounded-[32px] border border-line bg-surface-2 shadow-[var(--shadow-lg)]">
-              <Image src={profile.photo} alt="Varun Thallapelly being interviewed at a care sector event" fill priority sizes="(max-width: 1024px) 68vw, 420px" className="object-cover object-top" />
+              <Image src={profile.photo} alt="Varun Thallapelly being interviewed at a care sector event" fill priority sizes="(max-width: 1024px) 58vw, 340px" className="object-cover object-top" />
               <motion.div className="pointer-events-none absolute inset-0 mix-blend-soft-light" style={{ background: glare }} />
             </div>
             <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.6 }}
